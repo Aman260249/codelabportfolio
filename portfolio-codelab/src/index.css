@@ -1,32 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #050A14;
-  --color-card: #0D1F35;
+  /* Background */
+  --color-bg: #141413;
+  --color-card: #1C1C1A;
+  --color-card-hover: #242421;
+  --color-input: #191918;
 
-  --color-accent: #00D4FF;
-  --color-accent2: #9333EA;
+  /* Accent: off-white, koi neon nahi */
+  --color-accent: #E8E4DA;
+  --color-accent-hover: #FFFFFF;
+  --color-accent2: #2B2A27;
+  --color-on-accent: #141413; /* accent button ka text */
 
-  --color-text: #E6F1FF;
-  --color-muted: #6B8CA3;
+  /* Trading Colors */
+  --color-profit: #4CAF7D;
+  --color-loss: #E5665C;
+  --color-warning: #D9A441;
 
+  /* Text Colors */
+  --color-text: #EDEBE6;
+  --color-muted: #A3A099;
+  --color-subtle: #7C7972;
+
+  /* Borders */
+  --color-border: #31302C;
+  --color-border-hover: #4A4843;
+
+  /* Fonts */
   --font-heading: 'Syne', sans-serif;
   --font-body: 'Outfit', sans-serif;
 }
 
-/* :root {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-} */
-
-
+/* Input Styling */
 .input {
   width: 100%;
-  padding: 12px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  color: white;
+  padding: 12px 14px;
+  border-radius: 6px;
+
+  background: var(--color-input);
+  border: 1px solid var(--color-border);
+
+  color: var(--color-text);
+  font-family: var(--font-body);
+
   outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--color-subtle);
+}
+
+.input:hover {
+  border-color: var(--color-border-hover);
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* Text Selection */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
