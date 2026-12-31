@@ -53,7 +53,7 @@ const Navbar = () => {
             <img 
               src={logo} 
               alt="logo" 
-              className="h-[75%] md:h-[90%] w-auto object-contain drop-shadow-[0_0_20px_rgba(0,212,255,0.4)]" 
+              className="h-[75%] md:h-[90%] w-auto " 
             />
           </div>
 

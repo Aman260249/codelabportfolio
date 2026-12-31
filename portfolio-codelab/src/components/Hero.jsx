@@ -1,147 +1,81 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import myPhoto from '../assets/my-photo.png';
-import { TypeAnimation } from 'react-type-animation';
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import myPhoto from "../assets/my-photo.png";
+
+const stack = [
+  { area: "Frontend", tools: "React" },
+  { area: "Backend", tools: "Node.js, Express" },
+  { area: "Database", tools: "MongoDB" },
+];
 
 const Hero = () => {
-
   const scrollToProjects = () => {
-    const el = document.querySelector('#projects');
-    if (el) {
-      window.scrollTo({
-        top: el.offsetTop - 80,
-        behavior: 'smooth'
-      });
-    }
+    const el = document.getElementById("projects");
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: y, behavior: "smooth" });
   };
 
   return (
-    <section 
-      id="hero" 
-      className="relative min-h-screen w-full flex items-center justify-center px-6 md:px-16 bg-[var(--color-bg)] overflow-hidden"
+    <section
+      id="hero"
+      className="flex min-h-svh w-full flex-col justify-end bg-(--color-bg) px-5 pt-24 md:px-10"
     >
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="grid items-end gap-8 border-b border-(--color-border) md:grid-cols-[1.3fr_1fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="pt-6 md:self-center md:py-12"
+          >
+            <p className="flex items-center gap-2 text-sm text-(--color-muted)">
+              <span className="h-2 w-2 rounded-full bg-(--color-profit)" />
+              Open for work
+            </p>
 
-      {/* GLOW */}
-      <div className="absolute top-[-100px] left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[var(--color-accent)]/10 blur-[120px] rounded-full" />
+            <h1 className="mt-4 font-(family-name:--font-heading) text-4xl font-bold leading-[1.08] text-(--color-text) sm:text-5xl lg:text-6xl">
+              I'm Aman. I build web apps from screen to database.
+            </h1>
 
-      <div className="w-full max-w-[1200px] grid md:grid-cols-2 gap-12 items-center">
+            <p className="mt-5 max-w-md leading-relaxed text-(--color-muted)">
+              MERN stack developer working on dashboards, authentication and API integration.
+            </p>
 
-        {/* LEFT */}
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="flex flex-col text-center md:text-left"
-        >
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button
+                onClick={scrollToProjects}
+                className="flex items-center gap-1 rounded-md bg-(--color-accent) px-5 py-3 text-sm font-semibold text-(--color-on-accent) transition-colors hover:bg-(--color-accent-hover)"
+              >
+                View projects <ArrowUpRight size={16} />
+              </button>
+              <a
+                href="/Aman_Sharma_MERN_ATS_Resume_2.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md border border-(--color-border) px-5 py-3 text-sm font-semibold text-(--color-text) transition-colors hover:border-(--color-muted)"
+              >
+                Open resume
+              </a>
+            </div>
+          </motion.div>
 
-          {/* INTRO */}
-          <p className="text-[var(--color-muted)] text-sm md:text-base mb-3">
-            Hi, I'm Aman 👋
-          </p>
-
-          {/* HEADING */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-[var(--color-text)]">
-            I Build
-          </h1>
-
-          {/* 🔥 TYPEWRITER */}
-          <div className="mt-2">
-            <TypeAnimation
-              sequence={[
-                'MERN Stack Applications',
-                1500,
-                'Full Stack Systems',
-                1500,
-                'Modern Web Interfaces',
-                1500
-              ]}
-              speed={50}
-              repeat={Infinity}
-              className="
-                text-[var(--color-accent)]
-                text-xl md:text-2xl lg:text-3xl
-                font-semibold
-              "
-            />
-          </div>
-
-          {/* DESCRIPTION */}
-          <p className="mt-6 text-[var(--color-muted)] max-w-xl text-base md:text-lg leading-relaxed">
-            MERN Stack Developer building scalable and user-focused web applications
-          </p>
-
-          {/* STATS */}
-          <p className="mt-3 text-[var(--color-muted)] text-sm">
-            2+ Projects • Authentication • Dashboard • API Integration
-          </p>
-
-          {/* BUTTONS */}
-          <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center md:justify-start">
-
-            <motion.button
-              onClick={scrollToProjects}
-              whileTap={{ scale: 0.95 }}
-              whileHover={{ scale: 1.05 }}
-              className="
-                px-6 py-3
-                rounded-xl
-                bg-[var(--color-accent)]
-                text-black
-                font-semibold
-                shadow-[0_0_20px_rgba(0,212,255,0.4)]
-              "
-            >
-              View Projects
-            </motion.button>
-
-            <motion.a
-              href="/Aman_Sharma_MERN_ATS_Resume_2.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileTap={{ scale: 0.95 }}
-              whileHover={{ scale: 1.05 }}
-              className="
-                px-6 py-3
-                rounded-xl
-                border border-[var(--color-accent)]
-                text-[var(--color-text)]
-                font-semibold
-                hover:bg-white/5
-                text-center
-              "
-            >
-              Download Resume
-            </motion.a>
-
-          </div>
-
-        </motion.div>
-
-        {/* RIGHT IMAGE */}
-        <motion.div
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="flex justify-center md:justify-end"
-        >
           <img
             src={myPhoto}
-            alt="Aman"
-            className="w-[260px] sm:w-[320px] md:w-[420px] lg:w-[500px] object-contain select-none"
-            style={{
-              maskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)'
-            }}
+            alt="Aman Sharma"
+            className="max-h-[42svh] w-full select-none object-contain object-bottom md:max-h-[70svh]"
           />
-        </motion.div>
+        </div>
 
+        <dl className="grid gap-4 py-6 sm:grid-cols-3">
+          {stack.map((item) => (
+            <div key={item.area}>
+              <dt className="text-sm text-(--color-subtle)">{item.area}</dt>
+              <dd className="mt-1 text-(--color-text)">{item.tools}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      {/* SCROLL TEXT */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[var(--color-muted)] text-sm animate-pulse">
-        Scroll ↓
-      </div>
-
     </section>
   );
 };
