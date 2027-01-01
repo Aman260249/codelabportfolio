@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import myPhoto from "../assets/my-photo.png";
+import myPhoto from "../assets/dev.png";
 
 const stack = [
   { area: "Frontend", tools: "React" },
